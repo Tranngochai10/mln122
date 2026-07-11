@@ -9,6 +9,9 @@ export default function FloatingBackground() {
 
     const ctx = canvas.getContext('2d');
     let animationFrameId;
+    const pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+    const smoothPointer = { ...pointer };
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const resizeCanvas = () => {
       canvas.width = window.innerWidth;
@@ -16,6 +19,11 @@ export default function FloatingBackground() {
     };
 
     window.addEventListener('resize', resizeCanvas);
+    const handlePointerMove = (event) => {
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+    };
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
     resizeCanvas();
 
     // Particle class
@@ -88,12 +96,23 @@ export default function FloatingBackground() {
       });
     };
 
-    let lastTime = 0;
     const render = (time) => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+      smoothPointer.x += (pointer.x - smoothPointer.x) * 0.055;
+      smoothPointer.y += (pointer.y - smoothPointer.y) * 0.055;
+
       // Draw flowing gradient lights
       drawOrbs(time);
+
+      if (!reduceMotion) {
+        const pointerGlow = ctx.createRadialGradient(smoothPointer.x, smoothPointer.y, 0, smoothPointer.x, smoothPointer.y, 190);
+        pointerGlow.addColorStop(0, 'rgba(233, 185, 73, 0.095)');
+        pointerGlow.addColorStop(0.45, 'rgba(56, 189, 248, 0.035)');
+        pointerGlow.addColorStop(1, 'rgba(7, 16, 31, 0)');
+        ctx.fillStyle = pointerGlow;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
 
       // Update and draw particles
       particles.forEach(p => {
@@ -108,6 +127,7 @@ export default function FloatingBackground() {
 
     return () => {
       window.removeEventListener('resize', resizeCanvas);
+      window.removeEventListener('pointermove', handlePointerMove);
       cancelAnimationFrame(animationFrameId);
     };
   }, []);

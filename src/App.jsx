@@ -14,7 +14,7 @@ import Chapter10Outro from './sections/Chapter10Outro';
 
 export default function App() {
   return (
-    <div className="relative min-h-screen text-slate-100 selection:bg-gold-500/30 selection:text-gold-200">
+    <div className="relative min-h-screen text-slate-100 overflow-clip">
       {/* Immersive Floating particles background */}
       <FloatingBackground />
 
@@ -22,7 +22,7 @@ export default function App() {
       <Navbar />
 
       {/* Main Story Flow */}
-      <main className="relative z-10 pt-16">
+      <main className="relative z-10 pt-[72px]">
         <Chapter1Hero />
         <Chapter2Intro />
         <Chapter3Actors />
