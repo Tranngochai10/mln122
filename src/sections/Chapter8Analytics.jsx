@@ -4,7 +4,7 @@ import ChapterLayout from '../components/ChapterLayout';
 import {
   ResponsiveContainer,
   PieChart, Pie, Cell,
-  BarChart, Bar, XAxis, YAxis, Tooltip,
+  BarChart, Bar, XAxis, YAxis, LabelList,
   RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, Legend
 } from 'recharts';
 
@@ -89,10 +89,6 @@ export default function Chapter8Analytics() {
                       <Cell key={`cell-${index}`} fill={entry.color} />
                     ))}
                   </Pie>
-                  <Tooltip
-                    contentStyle={{ backgroundColor: '#0f172a', borderColor: 'rgba(255,255,255,0.1)', borderRadius: '10px' }}
-                    itemStyle={{ color: '#cbd5e1', fontSize: '12px' }}
-                  />
                 </PieChart>
               </ResponsiveContainer>
             </div>
@@ -124,14 +120,11 @@ export default function Chapter8Analytics() {
                 <BarChart data={BAR_DATA} margin={{ top: 10, right: 10, left: -25, bottom: 0 }}>
                   <XAxis dataKey="factor" stroke="#64748b" fontSize={9} tickLine={false} />
                   <YAxis stroke="#64748b" fontSize={10} domain={[0, 10]} tickLine={false} />
-                  <Tooltip
-                    contentStyle={{ backgroundColor: '#0f172a', borderColor: 'rgba(255,255,255,0.1)', borderRadius: '10px' }}
-                    itemStyle={{ color: '#cbd5e1', fontSize: '12px' }}
-                  />
                   <Bar dataKey="score" fill="#d4af37" radius={[4, 4, 0, 0]}>
                     {BAR_DATA.map((entry, index) => (
                       <Cell key={`cell-${index}`} fill={index % 2 === 0 ? '#d4af37' : '#38bdf8'} />
                     ))}
+                    <LabelList dataKey="score" position="top" fill="#cbd5e1" fontSize={10} formatter={(value) => value.toFixed(1)} />
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>

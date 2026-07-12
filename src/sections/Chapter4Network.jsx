@@ -148,18 +148,13 @@ export default function Chapter4Network() {
               return (
                 <motion.div
                   key={node.id}
-                  style={{
-                    position: 'absolute',
-                    left: `${node.x}px`,
-                    top: `${node.y}px`,
-                    transform: 'translate(-50%, -50%)',
-                  }}
                   onMouseEnter={() => setHoveredNode(node.id)}
                   onMouseLeave={() => setHoveredNode(null)}
                   className={`w-14 h-14 rounded-2xl flex items-center justify-center cursor-pointer transition-all duration-300 ${
                     isMain ? 'scale-110 ring-2 ring-gold-400 bg-slate-800' : 'glass-card bg-slate-950/80'
                   }`}
                   style={{
+                    position: 'absolute',
                     opacity: isDimmed ? 0.4 : 1,
                     boxShadow: isMain ? `0 0 20px ${node.color}40` : 'none',
                     left: `${node.x}px`,

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ChevronUp, Landmark, BookOpen, Users } from 'lucide-react';
+import { ChevronUp, Landmark, BookOpen, Users, Code2, BadgeCheck } from 'lucide-react';
 
 export default function Chapter10Outro() {
   const handleScrollTop = () => {
@@ -105,7 +105,7 @@ export default function Chapter10Outro() {
           <h4 className="text-xs uppercase tracking-widest text-gold-400 font-semibold">
             ✨ Tính Minh Bạch Công Nghệ (AI Collaboration)
           </h4>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-light text-slate-300">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-light text-slate-300 text-left">
             <div className="p-3 rounded-xl bg-white/3 border border-white/5 space-y-1">
               <span className="font-semibold text-sky-400">Claude & ChatGPT</span>
               <p className="text-slate-400">Nghiên cứu học thuật, biên soạn cấu trúc và định hình nội dung lý luận.</p>
@@ -113,6 +113,18 @@ export default function Chapter10Outro() {
             <div className="p-3 rounded-xl bg-white/3 border border-white/5 space-y-1">
               <span className="font-semibold text-gold-400">Antigravity AI</span>
               <p className="text-slate-400">Lập trình giao diện, thiết kế chuyển động và tối ưu hóa trải nghiệm tương tác.</p>
+            </div>
+            <div className="p-3 rounded-xl bg-white/3 border border-white/5 space-y-1">
+              <span className="font-semibold text-teal-400 flex items-center gap-1.5">
+                <Code2 className="w-3.5 h-3.5" /> Codex UI Agent
+              </span>
+              <p className="text-slate-400">Rà soát mã nguồn, tinh chỉnh hệ thống giao diện, responsive và khắc phục lỗi hiển thị.</p>
+            </div>
+            <div className="p-3 rounded-xl bg-white/3 border border-white/5 space-y-1">
+              <span className="font-semibold text-purple-400 flex items-center gap-1.5">
+                <BadgeCheck className="w-3.5 h-3.5" /> Quality Assurance Agent
+              </span>
+              <p className="text-slate-400">Kiểm tra tính nhất quán, khả năng truy cập, chất lượng build và trải nghiệm trên nhiều kích thước màn hình.</p>
             </div>
           </div>
           <p className="text-[10px] text-slate-500 italic">Trang web được phát triển với sự hỗ trợ của Trí tuệ Nhân tạo thế hệ mới.</p>
