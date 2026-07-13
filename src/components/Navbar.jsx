@@ -9,7 +9,7 @@ const CHAPTERS = [
   { id: 'chapter-6', name: 'Vai trò Nhà nước' },
   { id: 'chapter-7', name: 'Kịch bản chính sách' },
   { id: 'chapter-8', name: 'Phân tích số liệu' },
-  { id: 'chapter-9', name: 'Trắc nghiệm nhanh' },
+  { id: 'chapter-9', name: 'Tình huống thực tiễn' },
   { id: 'chapter-10', name: 'Thông điệp cuối' }
 ];
 
