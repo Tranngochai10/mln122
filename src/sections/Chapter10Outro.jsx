@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ChevronUp, Landmark, BookOpen, Users, Code2, BadgeCheck } from 'lucide-react';
+import { ChevronUp, BookOpen, Users, Code2, BadgeCheck } from 'lucide-react';
 
 export default function Chapter10Outro() {
   const handleScrollTop = () => {
@@ -55,21 +55,9 @@ export default function Chapter10Outro() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1, delay: 0.5 }}
-          className="glass-card-gold p-8 rounded-3xl border border-gold-400/20 max-w-2xl w-full grid grid-cols-1 md:grid-cols-3 gap-6 text-left"
+          className="glass-card-gold p-8 rounded-3xl border border-gold-400/20 max-w-3xl w-full grid grid-cols-1 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.65fr)] gap-8 text-left"
         >
-          {/* Col 1 */}
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-gold-400 font-semibold text-xs uppercase tracking-wider">
-              <Landmark className="w-4 h-4" />
-              <span>Đơn vị</span>
-            </div>
-            <p className="text-slate-300 text-sm font-light">
-              Khoa Lý luận chính trị <br />
-              Trường Đại học Kinh tế
-            </p>
-          </div>
-
-          {/* Col 2 */}
+          {/* Course */}
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-gold-400 font-semibold text-xs uppercase tracking-wider">
               <BookOpen className="w-4 h-4" />
@@ -77,20 +65,19 @@ export default function Chapter10Outro() {
             </div>
             <p className="text-slate-300 text-sm font-light">
               Kinh tế chính trị Mác - Lênin <br />
-              Mã lớp: MLN122
+              Mã môn: MLN122
             </p>
           </div>
 
-          {/* Col 3 */}
+          {/* Presentation team */}
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-gold-400 font-semibold text-xs uppercase tracking-wider">
               <Users className="w-4 h-4" />
               <span>Nhóm thuyết trình</span>
             </div>
-            <div className="text-slate-300 text-sm font-light leading-relaxed">
-              Nguyễn Văn A • Trần Thị B <br />
-              Lê Hoàng C • Phạm Minh D
-            </div>
+            <p className="text-slate-300 text-sm font-light leading-relaxed">
+              Đào Nguyên Trọng • Trần Phát Đạt • Trần Ngọc Hải • Trần Khải Hoàng • Lâm Phi Long
+            </p>
           </div>
         </motion.div>
 

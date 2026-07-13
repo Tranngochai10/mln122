@@ -145,9 +145,6 @@ export default function Chapter1Hero() {
         </motion.button>
       </div>
 
-      <div className="z-10 text-slate-500 text-xs tracking-wider">
-        Trường Đại học Kinh tế • Chuyên đề Nghiên cứu 2026
-      </div>
     </section>
   );
 }
